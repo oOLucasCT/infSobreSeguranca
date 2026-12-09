@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+
+.caixa{
+    background-color: aliceblue;
+    font-size: 20px;
+    justify-content: center;
+    text-align: center;
+    padding: 10px ;
+    font-family: sans-serif;
+}
+
+.accordion {
+  background-color: #eee;
+  color: black;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: black;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+  transition: 0.4s;
+}
+
+.active, .accordion:hover {
+  background-color: #ccc; 
+}
+
+.panel {
+  padding: 0 18px;
+  display: none;
+  background-color: white;
+  overflow: hidden;
+}
+</style>
+</head>
+<body>
+
+<div class="caixa">
+    <h2>Atenção você clicou em um link desconhecido e poderia ter sido(a) hackeado(a) ou pego um vírus! <br> 
+        Clique nos tópicos abaixo e entenda um pouco mais do assunto e veja algumas dicas a seguir se prevenir: </h2>
+
+
+<button class="accordion">O que são Links?</button>
+<div class="panel">
+  <p>Um link é o endereço único na internet que leva você de uma página(site). Começa com "https://" e normalmente está sublinhado e na cor azul, funciona como uma búsola digital seu navegador ou aplicativo abre o destino indicado. Sempre leia o conteudo do link se conter erros de digitação ou parecer estranho desconfie, nos dias de hoje hackers tentam se passar por bancos e empresas criando links como: br4desco.com, supermercad0sbh.com, bncodobrasil.com, etc.
+    Para se prevenir você pode acessar sites de detecção como o urlvoid e virustotal.
+  </p>
+</div>
+
+<button class="accordion">O que é Hacker?</button>
+<div class="panel">
+  <p>Um hacker é alguém com conhecimento técnico avançado em computadores, redes e sistemas que entende como eles funcionam por dentro — e pode usar isso tanto para proteger quanto para invadir ou prejudicar, não necessariamente o hacker é criminoso, mas muitos usam do seu conhecimento para o mal, Cuidado com "serviços de hackers": Perfis ou anúncios que prometem "recuperar conta", "espionar alguém" ou "invadir perfil" quase sempre são golpes para roubar dinheiro ou credenciais da própria vítima
+    Você nunca deve passar suas informações pessoais ou de bancos, sem ter certeza absoluta de quem está do outro lado é confiável.
+  </p>
+</div>
+
+<button class="accordion"> Oque é Vírus e Antivírus?</button>
+<div class="panel">
+  <p>Um vírus (termo popular usado para vários tipos de malware, ou programas maliciosos) é um código feito para infectar aparelhos sem permissão, roubar dados, espionar atividades ou travar arquivos. Já o antivírus é o programa de proteção criado para detectar, bloquear e remover essas ameaças, mas é importante ter muito cuidado, pois muitos vírus se passam por antivírus.
+    Uma dica importante é sempre que você ver algum link ou programa muito chamativo ou alarmante, não clique, e ficar atento aos sintomas de vírus no celular e computador como a lentidão, aplicativos que não abrem, anúncios invasivos. Sempre que for baixar um antivírus vá no mais confiável e mais recomendado por pessoas da área, mas mesmo os melhores antivírus não conseguem te impedir completamente de pegar vírus, então sempre tome cuidado. </p>
+</div>
+
+<button class="accordion">O que fazer se for hackeado?</button>
+<div class="panel">
+  <p>
+       A internet não é "terra sem lei" — o que é crime fora da rede também é crime online, além de existir legislação específica:   
+    Lei Carolina Dieckmann (Lei nº 12.737/2012): Torna crime invadir celulares, computadores ou contas sem autorização para roubar, alterar ou apagar dados.   
+    Marco Civil da Internet (Lei nº 12.965/2014): Define direitos e deveres na rede, garantindo privacidade, liberdade de expressão com responsabilidade e a guarda de registros para identificar autores de ilícitos.   
+    LGPD — Lei Geral de Proteção de Dados (Lei nº 13.709/2018): Garante que seus dados pessoais só podem ser coletados e usados com transparência, segurança e finalidade clara.   
+    Lei contra Bullying e Cyberbullying (Lei nº 14.811/2024): Criminaliza a intimidação sistemática e humilhações praticadas em ambiente digital.  
+    
+    Onde procurar ajuda e denunciar: Delegacia Virtual: Registre um Boletim de Ocorrência (BO) na delegacia comum mais próxima, pela Delegacia Virtual do seu estado ou em uma Delegacia Especializada em Crimes Cibernéticos (em Belo Horizonte, por exemplo, há a DEICC da Polícia Civil de Minas Gerais).   
+    SaferNet Brasil (safernet.org.br): Recebe denúncias anônimas de crimes contra os direitos humanos na internet e oferece o Canal de Ajuda (Helpline) gratuito para orientar vítimas de cyberbullying, vazamento de imagens e invasões.   
+    Banco e Plataformas: Em caso de golpe financeiro ou Pix, contate imediatamente o canal oficial do seu banco para tentar o bloqueio e peça a abertura do Mecanismo Especial de Devolução (MED); em redes sociais, use as ferramentas internas de denúncia e recuperação de conta.
+
+    Na internet, a prevenção é muito importante, não compartilhe senhas ou códigos de verificação e ative a autenticação em dois fatores nas suas contas principais. Se algo der errado, não sinta vergonha e não apague as evidências — guarde prints, links, comprovantes e mensagens para agir rápido.
+ </p>
+</div>
+
+<button class="accordion"> O quê fazer se pegar Vírus?</button>
+<div class="panel">
+  <p>Se você suspeitar que pegou um vírus, a primeira atitude é desconectar o celular ou computador da internet (ativando o modo avião ou desligando o Wi-Fi) para impedir que o programa continue roubando dados ou espalhando mensagens falsas. Em seguida, usando outro aparelho que esteja limpo, troque imediatamente as senhas do seu e-mail principal, bancos e redes sociais, ativando a verificação em duas etapas.
+
+Depois disso, faça a limpeza do aparelho infectado: no celular, reinicie em modo de segurança, desinstale aplicativos desconhecidos ou suspeitos e remova permissões estranhas; no computador, rode uma verificação completa com um antivírus confiável, como a própria Segurança do Windows. Se o problema persistir, salve apenas seus arquivos pessoais importantes e restaure o aparelho para os padrões de fábrica. Por fim, avise seu banco caso haja risco financeiro, alerte seus contatos para não clicarem em links enviados pela sua conta e registre um Boletim de Ocorrência se houver prejuízo ou invasão. </p>
+</div>
+
+</div>
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
