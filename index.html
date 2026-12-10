@@ -5,41 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 
-.caixa{
-    background-color: aliceblue;
-    font-size: 20px;
-    justify-content: center;
-    text-align: center;
-    padding: 10px ;
-    font-family: sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  
+  box-sizing: border-box;
 }
 
-.accordion {
-  background-color: #eee;
-  color: black;
-  cursor: pointer;
-  padding: 18px;
+html {
+  overflow-x: clip;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Vídeo de fundo */
+.video-container {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  border: black;
-  text-align: left;
+  height: 100dvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Container principal */
+.caixa {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  min-width: 0; /* evita estouro dentro de grids ou flex containers */
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center; /* centraliza sem cortar o topo se o conteúdo for maior que a tela */
+  align-items: stretch; /* faz botões e painéis respeitarem 100% da largura disponível */
+  min-height: 100dvh;
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+
+/* Botões do Accordion */
+.accordion {
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  cursor: pointer;
+  padding: clamp(14px, 3vw, 18px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  text-decoration: underline;
   outline: none;
-  font-size: 15px;
-  transition: 0.4s;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  transition: background-color 0.3s ease;
+  border-radius: 10px;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .active, .accordion:hover {
-  background-color: #ccc; 
+  background-color: #15803d;
+  border-color: #15803d;
 }
 
+/* Painel de conteúdo do Accordion */
 .panel {
-  padding: 0 18px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 16px;
   display: none;
-  background-color: white;
-  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.85);
+  border-radius: 0 0 10px 10px;
+  text-align: left;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 </style>
 </head>
 <body>
+
+<div class="video-container">
+    <video autoplay muted loop playsinline poster="capa.jpg">
+      <source src="fundo.mp4" type="video/mp4">
+      Seu navegador não suporta vídeos em HTML5.
+    </video>
+    <div class="overlay"></div>
+  </div>
 
 <div class="caixa">
     <h2>Atenção você clicou em um link desconhecido e poderia ter sido(a) hackeado(a) ou pego um vírus! <br> 
@@ -48,46 +126,36 @@
 
 <button class="accordion">O que são Links?</button>
 <div class="panel">
-  <p>Um link é o endereço único na internet que leva você de uma página(site). Começa com "https://" e normalmente está sublinhado e na cor azul, funciona como uma búsola digital seu navegador ou aplicativo abre o destino indicado. Sempre leia o conteudo do link se conter erros de digitação ou parecer estranho desconfie, nos dias de hoje hackers tentam se passar por bancos e empresas criando links como: br4desco.com, supermercad0sbh.com, bncodobrasil.com, etc.
-    Para se prevenir você pode acessar sites de detecção como o urlvoid e virustotal.
-  </p>
+  <p>Um link é o endereço único na internet (geralmente azul, sublinhado e iniciado com "https://") que guia você até uma página.
+     Para evitar golpes de hackers que imitam sites reais com erros de digitação (ex: br4desco.com), sempre leia o endereço antes de clicar e use verificadores como URLVoid ou VirusTotal para checar sua segurança. </p>
 </div>
 
 <button class="accordion">O que é Hacker?</button>
 <div class="panel">
-  <p>Um hacker é alguém com conhecimento técnico avançado em computadores, redes e sistemas que entende como eles funcionam por dentro — e pode usar isso tanto para proteger quanto para invadir ou prejudicar, não necessariamente o hacker é criminoso, mas muitos usam do seu conhecimento para o mal, Cuidado com "serviços de hackers": Perfis ou anúncios que prometem "recuperar conta", "espionar alguém" ou "invadir perfil" quase sempre são golpes para roubar dinheiro ou credenciais da própria vítima
-    Você nunca deve passar suas informações pessoais ou de bancos, sem ter certeza absoluta de quem está do outro lado é confiável.
-  </p>
+  <p>Um hacker possui conhecimento técnico avançado em tecnologia e pode usá-lo tanto para proteger quanto para invadir sistemas.
+     Desconfie de anúncios que oferecem "serviços de hacker" (como recuperar contas ou espionar), pois quase sempre são golpes, e nunca compartilhe dados pessoais ou bancários sem ter certeza absoluta de que o destinatário é confiável.</p>
 </div>
 
 <button class="accordion"> Oque é Vírus e Antivírus?</button>
 <div class="panel">
-  <p>Um vírus (termo popular usado para vários tipos de malware, ou programas maliciosos) é um código feito para infectar aparelhos sem permissão, roubar dados, espionar atividades ou travar arquivos. Já o antivírus é o programa de proteção criado para detectar, bloquear e remover essas ameaças, mas é importante ter muito cuidado, pois muitos vírus se passam por antivírus.
-    Uma dica importante é sempre que você ver algum link ou programa muito chamativo ou alarmante, não clique, e ficar atento aos sintomas de vírus no celular e computador como a lentidão, aplicativos que não abrem, anúncios invasivos. Sempre que for baixar um antivírus vá no mais confiável e mais recomendado por pessoas da área, mas mesmo os melhores antivírus não conseguem te impedir completamente de pegar vírus, então sempre tome cuidado. </p>
+  <p>Um vírus (malware) é um código malicioso feito para infectar aparelhos, roubar dados ou travar arquivos, enquanto o antivírus serve para bloquear e remover essas ameaças. Para se proteger, evite clicar em links alarmantes,
+     fique atento a sinais de infecção (lentidão e anúncios invasivos) e baixe apenas antivírus confiáveis — lembrando que muitos vírus se disfarçam de programas de proteção e nenhuma ferramenta garante 100% de segurança sozinha. </p>
 </div>
 
 <button class="accordion">O que fazer se for hackeado?</button>
 <div class="panel">
   <p>
-       A internet não é "terra sem lei" — o que é crime fora da rede também é crime online, além de existir legislação específica:   
-    Lei Carolina Dieckmann (Lei nº 12.737/2012): Torna crime invadir celulares, computadores ou contas sem autorização para roubar, alterar ou apagar dados.   
-    Marco Civil da Internet (Lei nº 12.965/2014): Define direitos e deveres na rede, garantindo privacidade, liberdade de expressão com responsabilidade e a guarda de registros para identificar autores de ilícitos.   
-    LGPD — Lei Geral de Proteção de Dados (Lei nº 13.709/2018): Garante que seus dados pessoais só podem ser coletados e usados com transparência, segurança e finalidade clara.   
-    Lei contra Bullying e Cyberbullying (Lei nº 14.811/2024): Criminaliza a intimidação sistemática e humilhações praticadas em ambiente digital.  
-    
-    Onde procurar ajuda e denunciar: Delegacia Virtual: Registre um Boletim de Ocorrência (BO) na delegacia comum mais próxima, pela Delegacia Virtual do seu estado ou em uma Delegacia Especializada em Crimes Cibernéticos (em Belo Horizonte, por exemplo, há a DEICC da Polícia Civil de Minas Gerais).   
-    SaferNet Brasil (safernet.org.br): Recebe denúncias anônimas de crimes contra os direitos humanos na internet e oferece o Canal de Ajuda (Helpline) gratuito para orientar vítimas de cyberbullying, vazamento de imagens e invasões.   
-    Banco e Plataformas: Em caso de golpe financeiro ou Pix, contate imediatamente o canal oficial do seu banco para tentar o bloqueio e peça a abertura do Mecanismo Especial de Devolução (MED); em redes sociais, use as ferramentas internas de denúncia e recuperação de conta.
+       A internet possui leis específicas — como a Lei Carolina Dieckmann (invasão de dispositivos), o Marco Civil (direitos, deveres e rastreamento), a LGPD (proteção de dados) e a Lei do Cyberbullying (intimidação virtual) — que punem crimes digitais.
 
-    Na internet, a prevenção é muito importante, não compartilhe senhas ou códigos de verificação e ative a autenticação em dois fatores nas suas contas principais. Se algo der errado, não sinta vergonha e não apague as evidências — guarde prints, links, comprovantes e mensagens para agir rápido.
- </p>
+Para se prevenir, ative a autenticação em dois fatores e nunca compartilhe senhas ou códigos. Caso sofra algum golpe ou crime, guarde todas as provas (prints e comprovantes) e busque ajuda imediatamente na Delegacia Virtual/Especializada (para registrar BO), na SaferNet Brasil (orientação e denúncias) ou nos canais oficiais do seu banco (para acionar o bloqueio/MED) e das redes sociais.</p>
 </div>
 
 <button class="accordion"> O quê fazer se pegar Vírus?</button>
 <div class="panel">
   <p>Se você suspeitar que pegou um vírus, a primeira atitude é desconectar o celular ou computador da internet (ativando o modo avião ou desligando o Wi-Fi) para impedir que o programa continue roubando dados ou espalhando mensagens falsas. Em seguida, usando outro aparelho que esteja limpo, troque imediatamente as senhas do seu e-mail principal, bancos e redes sociais, ativando a verificação em duas etapas.
 
-Depois disso, faça a limpeza do aparelho infectado: no celular, reinicie em modo de segurança, desinstale aplicativos desconhecidos ou suspeitos e remova permissões estranhas; no computador, rode uma verificação completa com um antivírus confiável, como a própria Segurança do Windows. Se o problema persistir, salve apenas seus arquivos pessoais importantes e restaure o aparelho para os padrões de fábrica. Por fim, avise seu banco caso haja risco financeiro, alerte seus contatos para não clicarem em links enviados pela sua conta e registre um Boletim de Ocorrência se houver prejuízo ou invasão. </p>
+Depois disso, faça a limpeza do aparelho infectado: no celular, reinicie em modo de segurança, desinstale aplicativos desconhecidos ou suspeitos e remova permissões estranhas; no computador, rode uma verificação completa com um antivírus confiável, como a própria Segurança do Windows. Se o problema persistir, salve apenas seus arquivos pessoais importantes e restaure o aparelho para os padrões de fábrica.
+ Por fim, avise seu banco caso haja risco financeiro, alerte seus contatos para não clicarem em links enviados pela sua conta e registre um Boletim de Ocorrência se houver prejuízo ou invasão. </p>
 </div>
 
 </div>
